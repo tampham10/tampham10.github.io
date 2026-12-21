@@ -705,6 +705,14 @@ HOME["skill_tags"] = [
 HOME["certs"] = ("Product-Led Growth · Google UX Design · Google Data Analytics · Strategic Management &amp; Innovation",
                  "Product-Led Growth · Google UX Design · Google Data Analytics · Quản trị chiến lược &amp; Đổi mới")
 HOME["awards"] = [a for a in HOME["awards"] if a[0] in ("2023 – 2026", "2018 – 2023", "2017", "2016")]
+# Tâm asked to add these back (2026-12-21 08:22)
+_extra = [
+    ("2020", ("Huayu Enrichment Scholarship from the Republic of China (Taiwan)", "Học bổng Huayu Enrichment của Đài Loan")),
+    ("2015", ("Third prize, \"Talented Young Scientists\", National Economics University", "Giải Ba \"Nhà khoa học trẻ tài năng\", Đại học Kinh tế Quốc dân")),
+    ("2015", ("Excellent Student, School of Accounting &amp; Auditing, National Economics University", "Sinh viên xuất sắc, Viện Kế toán – Kiểm toán, ĐH Kinh tế Quốc dân")),
+    ("2015", ("\"I have a dream\" scholarship, Ms. Hoa TOEIC Center", "Học bổng \"I have a dream\", Ms. Hoa TOEIC")),
+]
+HOME["awards"] = HOME["awards"][:2] + [_extra[0]] + HOME["awards"][2:] + _extra[1:]
 
 # FinStart text shortened (Tâm comment "shorten", 2026-12-21)
 HOME["finstart"]["text"] = (
