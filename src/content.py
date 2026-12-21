@@ -465,6 +465,7 @@ for _p in PROJECTS:
     if _p["slug"] == "product-team-edmicro":
         _p["cover"] = "assets/img/product-team-edmicro/cover.jpg"
         _p["thumb"] = "assets/img/product-team-edmicro/thumb.jpg"
+        _p["gallery"] = []  # "Screens" gallery removed (Tâm comment, 2026-12-21)
 
 # ---------------- Testimonials ----------------
 HOME["testimonials"] = {
