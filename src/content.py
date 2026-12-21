@@ -631,3 +631,8 @@ HOME["testimonials"]["others"][4:4] = [
 ]
 # Show filled-in testimonials before the ones still waiting for a quote
 HOME["testimonials"]["others"].sort(key=lambda o: isinstance(o["quote"], tuple) and "todo" in o["quote"][0])
+
+# Tâm (2026-12-21): English only for now. Vietnamese texts stay here; set to False to bring back the language switch.
+SITE["english_only"] = True
+# Tâm (2026-12-21): hide testimonial slots that still have no quote.
+HOME["testimonials"]["others"] = [o for o in HOME["testimonials"]["others"] if not (isinstance(o["quote"], tuple) and "todo" in o["quote"][0])]

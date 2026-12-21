@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import SITE, HOME, PROJECTS, ACTIVITY_PAGES  # noqa: E402
+ENGLISH_ONLY = SITE.get("english_only", False)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -38,7 +39,7 @@ ICONS = {
 def head(title, prefix, desc):
     te, tv = title
     return f"""<!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en"{" data-en-only" if ENGLISH_ONLY else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,7 +64,7 @@ def head(title, prefix, desc):
     <a class="hide-sm" href="{prefix}index.html#testimonials">{t(("What people say", "Nhận xét"))}</a>
     <a class="hide-sm" href="{prefix}index.html#activities">{t(("Activities", "Hoạt động"))}</a>
     <a href="{prefix}index.html#contact">{t(("Contact", "Liên hệ"))}</a>
-    <button class="lang-btn" type="button" aria-label="Switch language / Đổi ngôn ngữ">{ICONS['globe']}<span lang="en">Tiếng Việt</span><span lang="vi">English</span></button>
+    {"" if ENGLISH_ONLY else f'''<button class="lang-btn" type="button" aria-label="Switch language / Đổi ngôn ngữ">{ICONS['globe']}<span lang="en">Tiếng Việt</span><span lang="vi">English</span></button>'''}
   </nav>
 </div></header>
 <main>
