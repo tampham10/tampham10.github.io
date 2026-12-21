@@ -169,12 +169,12 @@ def build_home():
   <ul class="timeline">{lis}</ul>
 </div></section>""")
     # Achievements & skills
-    skills = "".join(f'<div class="skill">{t(a, "h3")}{t(b, "p")}</div>' for a, b in h["skills"])
+    skills = "".join(t(x, "li") for x in h["skill_tags"])
     awards = "".join(f'<li><span class="yr">{y}</span>{t(x)}</li>' for y, x in h["awards"])
     out.append(f"""<section class="alt" id="skills"><div class="wrap">
-  {t(("Achievements &amp; skills", "Thành tích &amp; kỹ năng"), 'div', 'eyebrow')}{t(("What I bring to a team", "Những gì tôi mang đến cho đội ngũ"), 'h2', 'sec-title')}
+  {t(("Skills &amp; recognition", "Kỹ năng &amp; ghi nhận"), 'div', 'eyebrow')}{t(("Skills, tools and recognition", "Kỹ năng, công cụ và ghi nhận"), 'h2', 'sec-title')}
   <div class="two-col">
-    <div><div class="skills">{skills}</div>
+    <div><h3 class="sk-h">{t(("Core skills", "Kỹ năng chính"))}</h3><ul class="skill-tags">{skills}</ul>
       <p class="tools"><b>{t(("Tools", "Công cụ"))}:</b> {h['tools']}</p>
       <p class="tools"><b>{t(("Certifications", "Chứng chỉ"))}:</b> {t(h['certs'])}</p></div>
     <div class="awards">{t(("Awards &amp; recognition", "Giải thưởng &amp; ghi nhận"), 'h3')}<ul>{awards}</ul></div>

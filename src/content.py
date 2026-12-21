@@ -692,3 +692,15 @@ HOME["leadership"] = {
         ]),
     ],
 }
+
+# Skills & recognition, shortened (Tâm, 2026-12-21): skill tags instead of cards, recent awards only
+HOME["leadership"]["intro"] = ("The principles behind every product and team I lead.", "Những nguyên tắc đằng sau mọi sản phẩm và đội ngũ tôi dẫn dắt.")
+HOME["skill_tags"] = [
+    ("Product strategy", "Chiến lược sản phẩm"), ("Roadmapping", "Xây dựng roadmap"), ("Team leadership", "Lãnh đạo đội ngũ"),
+    ("Coaching", "Kèm cặp"), ("Stakeholder alignment", "Thống nhất các bên liên quan"), ("UX research", "Nghiên cứu UX"),
+    ("A/B testing", "A/B testing"), ("Product analytics", "Phân tích sản phẩm"), ("AI-powered workflows", "Quy trình làm việc với AI"),
+    ("English: TOEIC 940/990", "Tiếng Anh: TOEIC 940/990"), ("Global teams (6 countries)", "Làm việc với đồng nghiệp 6 quốc gia"),
+]
+HOME["certs"] = ("Product-Led Growth · Google UX Design · Google Data Analytics · Strategic Management &amp; Innovation",
+                 "Product-Led Growth · Google UX Design · Google Data Analytics · Quản trị chiến lược &amp; Đổi mới")
+HOME["awards"] = [a for a in HOME["awards"] if a[0] in ("2023 – 2026", "2018 – 2023", "2017", "2016")]
