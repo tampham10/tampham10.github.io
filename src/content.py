@@ -20,7 +20,7 @@ SITE = {
 
 HOME = {
     "title": ("Tâm Phạm · Product Lead", "Phạm Thị Tâm · Product Lead"),
-    "desc": "Portfolio of Tâm Phạm (Phạm Thị Tâm), Product Lead with 10 years of experience, 6 of them in product development and leading teams of 3 to 15. I turn real user problems into products that grow.",
+    "desc": "Product Lead with 10 years of experience: 6 years building products and leading teams of 3–15 at MoMo and Edmicro. I turn real user problems into products that grow.",
     "pill": ("Open to Product Lead &amp; Head of Product roles", "Sẵn sàng cho vị trí Product Lead &amp; Head of Product"),
     "h1": ("Hi, I'm Tâm. I turn real user problems into products that grow.",
            "Xin chào, tôi là Tâm. Tôi biến vấn đề thật của người dùng thành những sản phẩm tăng trưởng."),

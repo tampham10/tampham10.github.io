@@ -4,6 +4,7 @@ Usage: python3 src/build.py   (run from the site folder)
 Every text appears in English and Vietnamese; assets/lang.js shows one at a time.
 """
 import html
+import re
 import os
 import sys
 
@@ -37,8 +38,19 @@ ICONS = {
 }
 
 
-def head(title, prefix, desc):
+SITE_URL = "https://tampham10.github.io/"
+
+
+def head(title, prefix, desc, path="", image="assets/img/og.jpg"):
     te, tv = title
+    url = SITE_URL + path
+    img_url = SITE_URL + image
+    try:
+        from PIL import Image as _I
+        _w, _h = _I.open(os.path.join(ROOT, image)).size
+        dims = f'\n<meta property="og:image:width" content="{_w}">\n<meta property="og:image:height" content="{_h}">'
+    except Exception:
+        dims = ""
     return f"""<!doctype html>
 <html lang="en" data-lang="en"{" data-en-only" if ENGLISH_ONLY else ""}>
 <head>
@@ -50,10 +62,18 @@ def head(title, prefix, desc):
 <meta property="og:title" content="{html.escape(te)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tampham10.github.io/assets/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Tâm Phạm · Product Lead">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
+<meta property="og:image" content="{img_url}">
+<meta property="og:image:secure_url" content="{img_url}">
+<meta property="og:image:type" content="image/jpeg">{dims}
+<meta property="og:image:alt" content="{html.escape(te)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(te)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{img_url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -257,7 +277,9 @@ def build_home():
 
 def build_project(p, prev, nxt, back=("../index.html#work", ("← All work", "← Tất cả dự án"))):
     prefix = "../"
-    out = [head((p["title"][0] + " · Tâm Phạm", p["title"][1] + " · Tâm Phạm"), prefix, p["summary"][0])]
+    folder = "activities" if "activities" in back[0] else "work"
+    img = p.get("cover") if p.get("cover") and p["cover"].endswith((".jpg", ".jpeg")) else "assets/img/og.jpg"
+    out = [head((p["title"][0] + " · Tâm Phạm", p["title"][1] + " · Tâm Phạm"), prefix, re.sub(r"<[^>]+>", "", p["summary"][0]), f"{folder}/{p['slug']}.html", img)]
     facts = "".join(f'<span><b>{t(k)}</b>{t(v)}</span>' for k, v in p["facts"])
     out.append(f"""<section class="case-hero"><div class="wrap">
   <a class="back" href="{back[0]}">{t(back[1])}</a>
