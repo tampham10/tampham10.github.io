@@ -180,13 +180,13 @@ def build_home():
   <div class="pillars">{pillars}</div>
   {feat}
 </div></section>""")
-    # Journey
-    now = ' class="now"'
-    lis = "".join(f'<li{now if i == 0 else ""}><div class="when">{w}</div>{t(r, "h3")}{t(d, "p")}</li>' for i, (w, r, d) in enumerate(h["journey"]))
-    out.append(f"""<section><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px">
-  <div>{t(("My journey", "Hành trình"), 'div', 'eyebrow')}{t(h['journey_title'], 'h2', 'sec-title')}{t(h['journey_intro'], 'p', 'sec-intro')}
-    {t(h['education'], 'p')}</div>
-  <ul class="timeline">{lis}</ul>
+    # Journey: heading on top, horizontal timeline oldest → newest (Tâm: less empty space)
+    steps = list(reversed(h["journey"]))
+    lis = "".join(f'<li{" class=\"now\"" if i == len(steps) - 1 else ""}><div class="when">{w}</div>{t(r, "h3")}{t(d, "p")}</li>' for i, (w, r, d) in enumerate(steps))
+    out.append(f"""<section><div class="wrap">
+  {t(("My journey", "Hành trình"), 'div', 'eyebrow')}{t(h['journey_title'], 'h2', 'sec-title')}{t(h['journey_intro'], 'p', 'sec-intro')}
+  <ul class="timeline hz">{lis}</ul>
+  {t(h['education'], 'p', 'edu-line')}
 </div></section>""")
     # Achievements & skills
     skills = "".join(t(x, "li") for x in h["skill_tags"])
