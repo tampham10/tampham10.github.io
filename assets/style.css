@@ -226,3 +226,11 @@ html[data-lang="en"] .more-work[open] .close-lbl[lang="vi"],html[data-lang="vi"]
 .lightbox::backdrop{background:rgba(28,43,40,.55)}
 .lightbox img{display:block;width:100%;height:auto}
 .lb-close{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:22px;line-height:36px;cursor:pointer;z-index:2}
+/* Proof bar under hero */
+.proof-sec{padding:0 0 56px}
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.pf{padding:20px 22px;border-left:1px solid var(--line)}
+.pf:first-child{border-left:0}
+.pf .n{font-size:26px;font-weight:800;color:var(--accent);line-height:1.15}
+.pf .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+@media (max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.pf{border-left:0;border-top:1px solid var(--line)}.pf:nth-child(-n+2){border-top:0}.pf:nth-child(even){border-left:1px solid var(--line)}.pf:last-child{grid-column:1/-1;border-left:0}}

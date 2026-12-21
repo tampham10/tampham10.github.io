@@ -44,10 +44,15 @@ def head(title, prefix, desc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(te)}</title>
-<meta name="claude:search" content="Personal portfolio website of a product lead in fintech and edtech, in English and Vietnamese. Visitors read case studies of products, key results, a career timeline and contact details. Soft mint and peach pastel design.">
+<meta name="claude:search" content="Personal portfolio website of a product lead, in English. Visitors read case studies of products, key results, a career timeline and contact details. Soft mint and peach pastel design.">
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(te)}">
 <meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tampham10.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -123,7 +128,9 @@ def build_home():
   <div class="photo">{photo}</div>
 </div></section>""")
     stats = "".join(f'<div class="stat"><div class="n">{n}</div>{t(l, "div", "l")}</div>' for n, l in h["stats"])
-    pass  # Stats row removed at Tâm's request; was: out.append(f"""<section style="padding-top:0"><div class="wrap"><div class="stats">{stats}</div></div></section>""")
+    proof = "".join(f'<div class="pf"><div class="n">{n}</div>{t(l, "div", "l")}</div>' for n, l in h["proof"])
+    out.append(f"""<section class="proof-sec"><div class="wrap"><div class="proof">{proof}</div></div></section>""")
+    # (Old stats row removed at Tâm's request.)
     # Selected work
     for group in h["work_groups"]:
         cards = "".join(card(by_slug[s], prefix) for s in group["slugs"])
