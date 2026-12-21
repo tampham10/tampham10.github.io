@@ -208,10 +208,19 @@ def build_home():
     # Testimonials
     tm = h["testimonials"]; f0 = tm["featured"]
     more = "".join(t(m, "p", "q-more") for m in f0["more"])
-    others = "".join(f'''<figure class="tcard">{t(o["group"], "div", "tag")}<blockquote>{t(o["quote"], "p")}</blockquote>
-      <figcaption><b>{o["name"]}</b>{t(o["role"], "span")}</figcaption></figure>''' for o in tm["others"])
+    def tcard(o):
+        if o.get("key"):
+            body = (f'<blockquote>{t(("“" + o["key"][0] + "”", "“" + o["key"][1] + "”"), "p", "tkey")}</blockquote>'
+                    f'<details class="tfull"><summary>{t(("Read full quote", "Đọc toàn bộ"))}</summary>{t(o["quote"], "p")}</details>')
+            tag = t(o["theme"], "div", "tag")
+        else:
+            body = f'<blockquote>{t(o["quote"], "p")}</blockquote>'
+            tag = t(o["group"], "div", "tag")
+        return f'''<figure class="tcard">{tag}{body}
+      <figcaption><b>{o["name"]}</b>{t(o["role"], "span")}</figcaption></figure>'''
+    others = "".join(tcard(o) for o in tm["others"])
     out.append(f"""<section id="testimonials"><div class="wrap">
-  {t(("What people say", "Mọi người nói gì về tôi"), 'div', 'eyebrow')}{t(("Words from managers, peers and my team", "Chia sẻ từ quản lý, đồng nghiệp và đội ngũ"), 'h2', 'sec-title')}
+  {t(("What people say", "Mọi người nói gì về tôi"), 'div', 'eyebrow')}{t(("Words from my manager and my team", "Chia sẻ từ quản lý và đội ngũ của tôi"), 'h2', 'sec-title')}
   <figure class="quote" style="margin:0 0 22px">
     <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20Q0 4 16 0l3 5Q9 9 9 18h9v18zm27 0V20q0-16 16-20l3 5q-10 4-10 13h9v18z" fill="currentColor"/></svg>
     {t(f0['quote'], 'blockquote', 'q-main')}{more}

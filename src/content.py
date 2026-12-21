@@ -648,3 +648,24 @@ HOME["testimonials"]["others"].sort(key=lambda o: isinstance(o["quote"], tuple) 
 SITE["english_only"] = True
 # Tâm (2026-12-21): hide testimonial slots that still have no quote.
 HOME["testimonials"]["others"] = [o for o in HOME["testimonials"]["others"] if not (isinstance(o["quote"], tuple) and "todo" in o["quote"][0])]
+
+# Testimonials: short key line (verbatim excerpt) + theme, full quote behind "Read full quote" (2026-12-21 review)
+_TKEY = {
+    "Phạm Như Uyên Nhi": (("Empowers the team", "Trao quyền cho đội ngũ"),
+        ("She is a manager who genuinely supports her teammates and empowers them to take ownership of their work.",
+         "Chị là người quản lý thật sự hỗ trợ đồng đội và trao quyền để mọi người làm chủ công việc của mình.")),
+    "Vũ Duy Tùng": (("Clear direction", "Định hướng rõ ràng"),
+        ("Tâm sets a clear direction, steps up to carry the load when the team hits trouble, and always recognises each member's effort.",
+         "Tâm đưa ra định hướng rõ ràng, sẵn sàng đứng ra gánh vác khi team gặp khó khăn, và luôn ghi nhận công sức của từng thành viên.")),
+    "Nguyễn Vũ Thùy Linh": (("User value first", "Giá trị cho người dùng"),
+        ("She is a passionate Product Leader who is deeply committed to building products that address users' needs and deliver meaningful value.",
+         "Chị là một Product Leader đầy nhiệt huyết, luôn tận tâm xây dựng những sản phẩm giải quyết đúng nhu cầu người dùng và mang lại giá trị thật sự.")),
+    "Đỗ Quỳnh Mai": (("Thinks big, grows people", "Dám nghĩ lớn, phát triển con người"),
+        ("She is progressive, creative, responsible, and truly dares to think big and take action.",
+         "Chị cầu tiến, sáng tạo, có trách nhiệm, và thực sự dám nghĩ lớn, dám hành động.")),
+}
+_TORDER = ["Phạm Như Uyên Nhi", "Vũ Duy Tùng", "Nguyễn Vũ Thùy Linh", "Đỗ Quỳnh Mai"]
+HOME["testimonials"]["others"].sort(key=lambda o: _TORDER.index(o["name"]) if o["name"] in _TORDER else 99)
+for _o in HOME["testimonials"]["others"]:
+    if _o["name"] in _TKEY:
+        _o["theme"], _o["key"] = _TKEY[_o["name"]]
