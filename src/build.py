@@ -66,7 +66,7 @@ def head(title, prefix, desc):
   <a class="brand" href="{prefix}index.html">Tâm Phạm</a>
   <nav class="nav" aria-label="Main">
     <a href="{prefix}index.html#work">{t(("Work", "Dự án"))}</a>
-    <a class="hide-sm" href="{prefix}index.html#leadership">{t(("Leadership", "Lãnh đạo"))}</a>
+    <a class="hide-sm" href="{prefix}index.html#leadership">{t(("How I work", "Cách làm việc"))}</a>
     <a class="hide-sm" href="{prefix}index.html#skills">{t(("Skills", "Kỹ năng"))}</a>
     <a class="hide-sm" href="{prefix}index.html#testimonials">{t(("What people say", "Nhận xét"))}</a>
     <a class="hide-sm" href="{prefix}index.html#activities">{t(("Activities", "Hoạt động"))}</a>
@@ -160,12 +160,6 @@ def build_home():
   <div class="pillars">{pillars}</div>
   {feat}
 </div></section>""")
-    # How I work
-    items = "".join(f'<div class="item"><div class="icon">{ICONS[i]}</div>{t(a, "h3")}{t(b, "p")}</div>' for i, a, b in h["how"])
-    out.append(f"""<section class="alt" id="about"><div class="wrap">
-  {t(("How I work", "Cách tôi làm việc"), 'div', 'eyebrow')}{t(h['how_title'], 'h2', 'sec-title')}{t(h['how_intro'], 'p', 'sec-intro')}
-  <div class="how">{items}</div>
-</div></section>""")
     # Journey
     now = ' class="now"'
     lis = "".join(f'<li{now if i == 0 else ""}><div class="when">{w}</div>{t(r, "h3")}{t(d, "p")}</li>' for i, (w, r, d) in enumerate(h["journey"]))
@@ -246,6 +240,16 @@ def build_home():
     # Activities is the last section before Contact (Tâm's request)
     ai = next(i for i, x in enumerate(out) if '<section id="activities"' in x)
     out.append(out.pop(ai))
+    # Re-alternate section backgrounds after reordering (from the first work section on)
+    import re as _re
+    k = 0
+    for i, x in enumerate(out):
+        m = _re.match(r'<section( id="[^"]+")?( class="alt")?( id="[^"]+")?>', x)
+        if not m or 'class="hero"' in x or 'proof-sec' in x:
+            continue
+        sid = m.group(1) or m.group(3) or ""
+        out[i] = f'<section{sid}{" class=\"alt\"" if k % 2 else ""}>' + x[m.end():]
+        k += 1
     out.append(contact_block(prefix))
     out.append(foot())
     return "".join(out)

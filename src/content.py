@@ -668,26 +668,27 @@ for _o in HOME["testimonials"]["others"]:
     if _o["name"] in _TKEY:
         _o["theme"], _o["key"] = _TKEY[_o["name"]]
 
-# Leadership section: 3 pillars (2026-12-21 review, Tâm approved)
+# "How I lead & work": merged Leadership + How I work, short wording (Tâm, 2026-12-21)
 HOME["leadership"] = {
-    "eyebrow": ("How I lead", "Cách tôi dẫn dắt"),
-    "title": ("Building teams that own their product", "Xây dựng đội ngũ làm chủ sản phẩm"),
-    "intro": ("Three things I put in place in every team I lead.", "Ba điều tôi xây dựng ở mọi đội ngũ tôi dẫn dắt."),
+    "eyebrow": ("How I lead &amp; work", "Cách tôi dẫn dắt &amp; làm việc"),
+    "title": ("From user problems to products that grow", "Từ vấn đề của người dùng đến những sản phẩm tăng trưởng"),
+    "intro": ("Four things I bring to every team.", "Bốn điều tôi mang đến mọi đội ngũ."),
     "pillars": [
-        ("compass", ("Strategy", "Chiến lược"), ("Set a clear direction tied to business goals", "Định hướng rõ ràng, gắn với mục tiêu kinh doanh"), [
-            ("Product strategy and roadmaps aligned with leadership and cross-functional partners at MoMo.", "Chiến lược và lộ trình sản phẩm thống nhất với ban lãnh đạo và các bên liên quan tại MoMo."),
-            ("Built Edmicro IELTS from zero into a growing business.", "Xây Edmicro IELTS từ con số 0 thành sản phẩm tăng trưởng."),
-            ("Brought ChatGPT into IELTS grading in early 2023.", "Đưa ChatGPT vào chấm bài IELTS từ đầu năm 2023."),
+        ("search", ("Users", "Người dùng"), ("Start from the real problem", "Bắt đầu từ vấn đề thật"), [
+            ("UX research, interviews, usability tests", "Nghiên cứu UX, phỏng vấn, kiểm thử"),
+            ("Simple flows, tested before launch", "Luồng đơn giản, kiểm thử trước khi ra mắt"),
         ]),
-        ("people", ("People", "Con người"), ("Grow people who take ownership", "Phát triển những người dám làm chủ"), [
-            ("Built Edmicro's product team from scratch; led teams of 3 to 15.", "Xây đội sản phẩm Edmicro từ con số 0; dẫn dắt đội từ 3 đến 15 người."),
-            ("A training library that cut onboarding time by about half.", "Thư viện đào tạo giúp giảm khoảng một nửa thời gian onboard."),
-            ("Coaching and autonomy, so each member owns their area.", "Kèm cặp và trao quyền để mỗi thành viên làm chủ phần việc của mình."),
+        ("compass", ("Strategy", "Chiến lược"), ("Direction tied to business goals", "Định hướng gắn với mục tiêu kinh doanh"), [
+            ("Roadmaps aligned with leaders and partners", "Roadmap thống nhất với lãnh đạo và đối tác"),
+            ("Edmicro IELTS built from 0 to 1", "Xây Edmicro IELTS từ 0 đến 1"),
         ]),
-        ("doc", ("Ways of working", "Cách làm việc"), ("Build systems the team runs without me", "Xây hệ thống để đội tự vận hành"), [
-            ("Product documentation, processes and guidelines the team works by.", "Tài liệu sản phẩm, quy trình và hướng dẫn làm việc cho cả đội."),
-            ("A habit of A/B testing: winning variants lifted key metrics by more than 20%.", "Thói quen A/B test: các phương án thắng giúp chỉ số chính tăng hơn 20%."),
-            ("Reusable AI skills and best practices shared across product teams.", "AI skill dùng lại được và best practice chia sẻ cho các đội sản phẩm."),
+        ("people", ("People", "Con người"), ("Teams that take ownership", "Đội ngũ dám làm chủ"), [
+            ("Built a product team from scratch; led 3–15", "Xây đội sản phẩm từ 0; dẫn dắt 3–15 người"),
+            ("Onboarding time cut by ~50%", "Giảm ~50% thời gian onboard"),
+        ]),
+        ("spark", ("Ways of working", "Cách làm việc"), ("Data-driven and AI-first", "Dựa trên dữ liệu, ưu tiên AI"), [
+            ("A/B tests with winners lifting metrics &gt;20%", "A/B test, phương án thắng tăng chỉ số &gt;20%"),
+            ("Clear docs, processes and shared AI skills", "Tài liệu, quy trình rõ ràng và AI skill dùng chung"),
         ]),
     ],
 }
