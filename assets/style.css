@@ -235,7 +235,8 @@ html[data-lang="en"] .more-work[open] .close-lbl[lang="vi"],html[data-lang="vi"]
 .pf .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
 @media (max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.pf{border-left:0;border-top:1px solid var(--line)}.pf:nth-child(-n+2){border-top:0}.pf:nth-child(even){border-left:1px solid var(--line)}.pf:last-child{grid-column:1/-1;border-left:0}}
 /* Testimonials: key line + expandable full quote */
-.tcard .tkey{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink)}
+.tcard blockquote:has(.tkey){background:#EAF7F1;border-radius:12px;padding:14px 16px}
+.tcard .tkey{font-size:16px;font-weight:500;line-height:1.6;color:var(--ink);font-style:italic}
 .tfull summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none}
 .tfull summary::-webkit-details-marker{display:none}
 .tfull summary::after{content:" ↓"}
