@@ -704,3 +704,11 @@ HOME["skill_tags"] = [
 HOME["certs"] = ("Product-Led Growth · Google UX Design · Google Data Analytics · Strategic Management &amp; Innovation",
                  "Product-Led Growth · Google UX Design · Google Data Analytics · Quản trị chiến lược &amp; Đổi mới")
 HOME["awards"] = [a for a in HOME["awards"] if a[0] in ("2023 – 2026", "2018 – 2023", "2017", "2016")]
+
+# FinStart text shortened (Tâm comment "shorten", 2026-12-21)
+HOME["finstart"]["text"] = (
+    "I founded <b>FinStart</b> (finstart.vn) and led a team of authors to write <i>Fintech Vietnam 101</i>, a free ebook that helps people get started in fintech: easy to read, close to the Vietnamese market and truly useful.",
+    "Tôi sáng lập <b>FinStart</b> (finstart.vn) và dẫn dắt nhóm tác giả viết ebook miễn phí <i>Fintech Vietnam 101</i>, giúp mọi người bước vào ngành fintech: dễ hiểu, sát thị trường Việt Nam và thật sự hữu ích.")
+HOME["finstart"]["role"] = (
+    "The idea came from my teams: developers, product, marketing and CS people who wanted to see the whole fintech picture behind their daily work.",
+    "Ý tưởng đến từ chính đội ngũ của tôi: dev, product, marketing và CS đều muốn hiểu bức tranh fintech đằng sau công việc hằng ngày.")
