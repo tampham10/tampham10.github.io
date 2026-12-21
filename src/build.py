@@ -193,11 +193,11 @@ def build_home():
     awards = "".join(f'<li><span class="yr">{y}</span>{t(x)}</li>' for y, x in h["awards"])
     out.append(f"""<section class="alt" id="skills"><div class="wrap">
   {t(("Skills &amp; recognition", "Kỹ năng &amp; ghi nhận"), 'div', 'eyebrow')}{t(("Skills, tools and recognition", "Kỹ năng, công cụ và ghi nhận"), 'h2', 'sec-title')}
-  <div class="two-col">
+  <div class="sk-stack">
     <div><h3 class="sk-h">{t(("Core skills", "Kỹ năng chính"))}</h3><ul class="skill-tags">{skills}</ul>
       <p class="tools"><b>{t(("Tools", "Công cụ"))}:</b> {h['tools']}</p>
       <p class="tools"><b>{t(("Certifications", "Chứng chỉ"))}:</b> {t(h['certs'])}</p></div>
-    <div class="awards">{t(("Awards &amp; recognition", "Giải thưởng &amp; ghi nhận"), 'h3')}<ul>{awards}</ul></div>
+    <div class="awards wide">{t(("Awards &amp; recognition", "Giải thưởng &amp; ghi nhận"), 'h3')}<ul>{awards}</ul></div>
   </div>
 </div></section>""")
     # Activities
