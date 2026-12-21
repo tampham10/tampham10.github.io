@@ -32,6 +32,7 @@ ICONS = {
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
     "flask": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/></svg>',
     "people": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/></svg>',
+    "compass": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
     "spark": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
 }
 
@@ -65,6 +66,7 @@ def head(title, prefix, desc):
   <a class="brand" href="{prefix}index.html">Tâm Phạm</a>
   <nav class="nav" aria-label="Main">
     <a href="{prefix}index.html#work">{t(("Work", "Dự án"))}</a>
+    <a class="hide-sm" href="{prefix}index.html#leadership">{t(("Leadership", "Lãnh đạo"))}</a>
     <a class="hide-sm" href="{prefix}index.html#skills">{t(("Skills", "Kỹ năng"))}</a>
     <a class="hide-sm" href="{prefix}index.html#testimonials">{t(("What people say", "Nhận xét"))}</a>
     <a class="hide-sm" href="{prefix}index.html#activities">{t(("Activities", "Hoạt động"))}</a>
@@ -147,6 +149,17 @@ def build_home():
   {t(group['eyebrow'], 'div', 'eyebrow')}{t(group['title'], 'h2', 'sec-title')}{t(group['intro'], 'p', 'sec-intro')}
   <div class="{cls}">{cards}</div>{more}
 </div></section>""")
+    # Leadership (3 pillars + team story)
+    L = h["leadership"]
+    fp = by_slug[h["feature_team"]]
+    pillars = "".join(f'''<div class="pillar"><div class="icon">{ICONS[ic]}</div>{t(nm, "div", "tag")}{t(hd, "h3")}<ul>{"".join(t(x, "li") for x in pts)}</ul></div>''' for ic, nm, hd, pts in L["pillars"])
+    feat = f"""<a class="feat-card" href="work/{fp['slug']}.html"><img src="{fp['thumb']}" alt="" loading="lazy">
+    <div>{t(fp['tag'], 'div', 'tag')}{t(fp['title'], 'h3')}{t(fp['summary'], 'p')}<div class="more">{t(("Read the story →", "Xem câu chuyện →"))}</div></div></a>"""
+    out.append(f"""<section id="leadership"><div class="wrap">
+  {t(L['eyebrow'], 'div', 'eyebrow')}{t(L['title'], 'h2', 'sec-title')}{t(L['intro'], 'p', 'sec-intro')}
+  <div class="pillars">{pillars}</div>
+  {feat}
+</div></section>""")
     # How I work
     items = "".join(f'<div class="item"><div class="icon">{ICONS[i]}</div>{t(a, "h3")}{t(b, "p")}</div>' for i, a, b in h["how"])
     out.append(f"""<section class="alt" id="about"><div class="wrap">
@@ -162,9 +175,6 @@ def build_home():
   <ul class="timeline">{lis}</ul>
 </div></section>""")
     # Achievements & skills
-    fp = by_slug[h["feature_team"]]
-    feat = f"""<a class="feat-card" href="work/{fp['slug']}.html"><img src="{fp['thumb']}" alt="" loading="lazy">
-    <div>{t(fp['tag'], 'div', 'tag')}{t(fp['title'], 'h3')}{t(fp['summary'], 'p')}<div class="more">{t(("Read the story →", "Xem câu chuyện →"))}</div></div></a>"""
     skills = "".join(f'<div class="skill">{t(a, "h3")}{t(b, "p")}</div>' for a, b in h["skills"])
     awards = "".join(f'<li><span class="yr">{y}</span>{t(x)}</li>' for y, x in h["awards"])
     out.append(f"""<section class="alt" id="skills"><div class="wrap">
@@ -175,7 +185,6 @@ def build_home():
       <p class="tools"><b>{t(("Certifications", "Chứng chỉ"))}:</b> {t(h['certs'])}</p></div>
     <div class="awards">{t(("Awards &amp; recognition", "Giải thưởng &amp; ghi nhận"), 'h3')}<ul>{awards}</ul></div>
   </div>
-  {feat}
 </div></section>""")
     # Activities
     def act(img, a, b, slug=None):

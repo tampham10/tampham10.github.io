@@ -242,3 +242,14 @@ html[data-lang="en"] .more-work[open] .close-lbl[lang="vi"],html[data-lang="vi"]
 .tfull summary::after{content:" ↓"}
 .tfull[open] summary::after{content:" ↑"}
 .tfull p{margin:10px 0 0;font-size:15px;color:var(--muted)}
+/* Leadership pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pillar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.pillar .icon{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--accent);display:grid;place-items:center}
+.pillar:nth-child(2) .icon{background:var(--peach)}
+.pillar .icon svg{width:22px;height:22px}
+.pillar .tag{margin-top:14px}
+.pillar h3{font-size:18px;margin:6px 0 12px;line-height:1.35}
+.pillar ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.pillar li{margin:6px 0}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
