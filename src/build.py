@@ -242,8 +242,20 @@ def build_home():
         return f'''<figure class="tcard">{tag}{body}
       <figcaption><b>{o["name"]}</b>{t(o["role"], "span")}</figcaption></figure>'''
     others = "".join(tcard(o) for o in tm["others"])
+    ha = tm.get("featured_ha")
+    ha_block = ""
+    if ha:
+        hmore = "".join(t(m, "p", "q-more") for m in ha["more"])
+        hfull = "".join(f'<p>{x[0]}</p>' for x in ha["full"])
+        ha_block = f"""<figure class="quote q-mint" style="margin:0 0 22px">
+    <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20Q0 4 16 0l3 5Q9 9 9 18h9v18zm27 0V20q0-16 16-20l3 5q-10 4-10 13h9v18z" fill="currentColor"/></svg>
+    {t(ha['quote'], 'blockquote', 'q-main')}{hmore}
+    <details class="tfull q-full"><summary>{t(("Read the full review", "Đọc toàn bộ nhận xét"))}</summary>{hfull}</details>
+    <figcaption><b>{ha['name']}</b>{t(ha['role'], 'span')} <span class="now-t">{t(ha['now'])}</span></figcaption>
+  </figure>"""
     out.append(f"""<section id="testimonials"><div class="wrap">
-  {t(("What people say", "Mọi người nói gì về tôi"), 'div', 'eyebrow')}{t(("Words from my manager and my team", "Chia sẻ từ quản lý và đội ngũ của tôi"), 'h2', 'sec-title')}
+  {t(("What people say", "Mọi người nói gì về tôi"), 'div', 'eyebrow')}{t(("Words from my managers and my team", "Chia sẻ từ quản lý và đội ngũ của tôi"), 'h2', 'sec-title')}
+  {ha_block}
   <figure class="quote" style="margin:0 0 22px">
     <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20Q0 4 16 0l3 5Q9 9 9 18h9v18zm27 0V20q0-16 16-20l3 5q-10 4-10 13h9v18z" fill="currentColor"/></svg>
     {t(f0['quote'], 'blockquote', 'q-main')}{more}

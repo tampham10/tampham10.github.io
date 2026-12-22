@@ -273,3 +273,8 @@ html[data-lang="en"] .more-work[open] .close-lbl[lang="vi"],html[data-lang="vi"]
 .timeline.hz p{font-size:14.5px}
 .edu-line{margin:28px 0 0;color:var(--muted);font-size:15px}
 @media (max-width:900px){.timeline.hz{grid-template-columns:1fr;border-left:3px solid var(--mint);margin-left:8px;gap:0}.timeline.hz::before{display:none}.timeline.hz li{padding:0 0 24px 28px}.timeline.hz li::before{left:-10px;top:6px}}
+/* Featured review from Hà (mint), full review expandable */
+.quote.q-mint{background:var(--mint-2)}
+.q-full{margin:4px 0 0}
+.q-full p{font-size:16px;font-weight:400;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.quote .now-t{display:block;font-size:13px;font-style:italic;color:#8A9A96;margin-top:2px}

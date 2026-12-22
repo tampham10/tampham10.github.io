@@ -726,3 +726,24 @@ HOME["finstart"]["role"] = (
 for _p in PROJECTS:
     if _p["slug"] == "momo-trust-score":
         _p["gallery_title"] = ("App screenshots", "Ảnh chụp ứng dụng")
+
+# Featured review from Trần Thị Thu Hà, shown before Tiến's (Tâm, 2026-12-22)
+HOME["testimonials"]["featured_ha"] = {
+    "quote": ("I see clear potential in Tam to take on more senior leadership roles.",
+              "Tôi thấy rõ tiềm năng của Tâm để đảm nhận những vai trò lãnh đạo cấp cao hơn."),
+    "more": [
+        ("Tam was someone I could confidently rely on to take initiative, deliver results, and see responsibilities through to completion.",
+         "Tâm là người tôi hoàn toàn có thể tin tưởng để chủ động, mang lại kết quả và theo đuổi trách nhiệm đến cùng."),
+        ("This dedication to both results and people makes Tam a trusted colleague and a dependable leader.",
+         "Sự tận tâm với cả kết quả lẫn con người khiến Tâm trở thành một đồng nghiệp đáng tin cậy và một người lãnh đạo vững vàng."),
+    ],
+    "full": [
+        ("During the time I managed Tam, I valued the combination of a strong sense of ownership, thoughtful problem-solving, and genuine care for the team. Tam was someone I could confidently rely on to take initiative, deliver results, and see responsibilities through to completion.", ""),
+        ("One of Tam’s strengths is a thorough approach to problem-solving: asking the right questions, clearly defining the issue, identifying root causes, and proposing solutions that address them effectively. A commitment to continuous learning, natural curiosity, and the ability to connect ideas enable Tam to offer creative, well-founded suggestions that improve how work gets done.", ""),
+        ("As a team leader, Tam demonstrates qualities I value in a manager: listening attentively, caring about colleagues, and readily offering support. Tam takes time to understand each team member’s needs, aspirations, and perspectives, while actively building a collaborative and supportive team. This dedication to both results and people makes Tam a trusted colleague and a dependable leader.", ""),
+        ("I see clear potential in Tam to take on more senior leadership roles. With strong problem-solving skills, a commitment to growth, and the ability to bring people together, I am confident Tam can lead larger teams and make increasingly valuable contributions to an organization.", ""),
+    ],
+    "name": "Trần Thị Thu Hà",
+    "role": ("Ex-Senior Product Manager, Financial Services Division, MoMo · my manager", "Cựu Senior Product Manager, Khối Dịch vụ Tài chính, MoMo · quản lý của tôi"),
+    "now": ("Now: Head of Donation, MoMo", "Hiện tại: Head of Donation, MoMo"),
+}
