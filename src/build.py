@@ -62,7 +62,7 @@ def head(title, prefix, desc, path="", image="assets/img/og.jpg"):
 <meta property="og:title" content="{html.escape(te)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tâm Phạm · Product Lead">
+<meta property="og:site_name" content="Tâm Phạm · Product Team Leader">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
@@ -101,7 +101,7 @@ def head(title, prefix, desc, path="", image="assets/img/og.jpg"):
 def foot():
     s = SITE
     return f"""</main>
-<footer class="site-foot"><div class="wrap">© 2026 Phạm Thị Tâm · Product Lead · <a href="mailto:{s['email']}">{s['email']}</a></div></footer>
+<footer class="site-foot"><div class="wrap">© 2026 Phạm Thị Tâm · Product Team Leader · <a href="mailto:{s['email']}">{s['email']}</a></div></footer>
 </body>
 </html>
 """

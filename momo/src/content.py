@@ -19,13 +19,13 @@ SITE = {
 }
 
 HOME = {
-    "title": ("Tâm Phạm · Product Lead", "Phạm Thị Tâm · Product Lead"),
-    "desc": "Product Lead with 10 years of experience: 6 years building products and leading teams of 3–15 at MoMo and Edmicro. I turn real user problems into products that grow.",
+    "title": ("Tâm Phạm · Product Team Leader", "Phạm Thị Tâm · Product Team Leader"),
+    "desc": "Product Team Leader with 10 years of experience: 6 years building products and leading teams of 3–15 at MoMo and Edmicro. I turn real user problems into products that grow.",
     "pill": ("Open to Product Lead &amp; Head of Product roles", "Sẵn sàng cho vị trí Product Lead &amp; Head of Product"),
     "h1": ("Hi, I'm Tâm. I turn real user problems into products that grow.",
            "Xin chào, tôi là Tâm. Tôi biến vấn đề thật của người dùng thành những sản phẩm tăng trưởng."),
-    "lead": ("Product Lead with 10 years of experience. I start from the user problem, shape the product with clear strategy, and build teams that grow fast through structured training and AI-powered ways of working.",
-             "Product Lead với 10 năm kinh nghiệm. Tôi bắt đầu từ vấn đề của người dùng, định hình sản phẩm bằng tư duy chiến lược rõ ràng, và xây dựng đội ngũ phát triển nhanh nhờ đào tạo bài bản và cách làm việc ứng dụng AI."),
+    "lead": ("Product Team Leader with 10 years of experience. I start from the user problem, shape the product with clear strategy, and build teams that grow fast through structured training and AI-powered ways of working.",
+             "Product Team Leader với 10 năm kinh nghiệm. Tôi bắt đầu từ vấn đề của người dùng, định hình sản phẩm bằng tư duy chiến lược rõ ràng, và xây dựng đội ngũ phát triển nhanh nhờ đào tạo bài bản và cách làm việc ứng dụng AI."),
     "stats": [
         ("10 yrs", ("in EdTech and Fintech", "trong EdTech và Fintech")),
         ("5 yrs", ("leading product and content teams", "dẫn dắt đội ngũ sản phẩm và nội dung")),
@@ -77,13 +77,13 @@ HOME = {
          ("Automate repetitive tasks, prototype faster and share reusable AI skills across product teams.",
           "Tự động hóa việc lặp lại, làm prototype nhanh hơn và chia sẻ các AI skill dùng lại được cho các đội sản phẩm.")),
     ],
-    "journey_title": ("From teacher to Product Lead", "Từ giáo viên đến Product Lead"),
+    "journey_title": ("From teacher to Product Team Leader", "Từ giáo viên đến Product Team Leader"),
     "journey_intro": ("I started in education as an English teacher and academic lead. Understanding learners up close taught me to put users first, and I taught myself product management to build better tools for them. Most recently, I have led product teams at MoMo.",
                       "Tôi bắt đầu sự nghiệp trong ngành giáo dục với vai trò giáo viên tiếng Anh và quản lý học thuật. Thấu hiểu người học từ những điều nhỏ nhất dạy tôi luôn đặt người dùng lên đầu, và tôi đã tự học Product Management để xây dựng những công cụ tốt hơn cho họ. Gần đây nhất, tôi dẫn dắt các đội sản phẩm tại MoMo."),
     "education": ("<b>Education:</b> Bachelor of Auditing, National Economics University (2012 – 2016).",
                   "<b>Học vấn:</b> Cử nhân Kiểm toán, Đại học Kinh tế Quốc dân (bằng Xuất sắc, GPA 3.71/4.0) · TOEIC 940/990 · Chứng chỉ Google UX Design và Google Data Analytics."),
     "journey": [
-        ("2025 – 2026", ("Product Lead, MoMo", "Product Lead, MoMo"),
+        ("2025 – 2026", ("Product Team Leader, MoMo", "Product Team Leader, MoMo"),
          ("Led the lending and repayment product team.", "Dẫn dắt đội sản phẩm cho vay và thanh toán khoản vay.")),
         ("2023 – 2025", ("Senior Product Executive → Associate Product Lead, MoMo", "Senior Product Executive → Associate Product Lead, MoMo"),
          ("Started with loan and credit card repayment, then Vay Nhanh and MoMo Trust Score.", "Bắt đầu với thanh toán khoản vay và thẻ tín dụng, sau đó là Vay Nhanh và Điểm tin cậy MoMo.")),
@@ -112,7 +112,7 @@ HOME = {
     },
 }
 
-MOMO_ROLE = ("Product team leader", "Trưởng nhóm sản phẩm")
+MOMO_ROLE = ("Product Team Leader", "Product Team Leader")
 
 PROJECTS = [
     # ---------------- MoMo ----------------
@@ -123,7 +123,7 @@ PROJECTS = [
                  "Sản phẩm vay tiêu dùng của MoMo. Tôi đặt chiến lược và dẫn dắt đội ngũ tăng trưởng sản phẩm; các A/B test thắng giúp chỉ số chính tăng hơn 20%."),
      "lead": ("Vay Nhanh lets MoMo users apply for a small cash loan from licensed partner lenders right inside the app, with a fast decision and money paid into their wallet.",
               "Vay Nhanh giúp người dùng MoMo đăng ký khoản vay nhỏ từ các đối tác cho vay được cấp phép ngay trong ứng dụng, nhận kết quả nhanh và giải ngân về ví."),
-     "facts": [(("Role", "Vai trò"), ("Product Lead, team of 3–5", "Product Lead, đội 3–5 người")), (("Time", "Thời gian"), ("02/2024 – 12/2026", "02/2024 – 12/2026")), (("Platform", "Nền tảng"), ("MoMo app", "Ứng dụng MoMo"))],
+     "facts": [(("Role", "Vai trò"), ("Product Team Leader, team of 3–5", "Product Team Leader, đội 3–5 người")), (("Time", "Thời gian"), ("02/2024 – 12/2026", "02/2024 – 12/2026")), (("Platform", "Nền tảng"), ("MoMo app", "Ứng dụng MoMo"))],
      "sections": [
          {"h": ("My responsibilities", "Trách nhiệm của tôi"),
           "ul": [("Set the product strategy and roadmap, and aligned cross-functional stakeholders on one set of business goals, user problems and priorities.", "Đặt chiến lược và lộ trình sản phẩm, thống nhất với các bên liên quan về mục tiêu kinh doanh, vấn đề người dùng và thứ tự ưu tiên."),

@@ -36,7 +36,7 @@ def apply(SITE, HOME, PROJECTS, ACTIVITY_PAGES):
 
     # ---- Hero ----
     HOME["title"] = ("Tâm Phạm · Profile for MoMo", "Phạm Thị Tâm · Hồ sơ dành cho MoMo")
-    HOME["desc"] = "Tâm Phạm's profile for MoMo: Product Lead with 6 years in product, experienced in rolling out digital products with schools and education departments, and in lending and payments at MoMo."
+    HOME["desc"] = "Tâm Phạm's profile for MoMo: Product Team Leader with 6 years in product, experienced in rolling out digital products with schools and education departments, and in lending and payments at MoMo."
     HOME["pill"] = ("For MoMo · Senior Team Leader, Product (Public Services)", "Dành cho MoMo · Senior Team Leader, Product (Dịch vụ công)")
     HOME["h1"] = ("Hi, I'm Tâm. I build solutions for millions of people, to help Vietnam move forward.",
                   "Xin chào, tôi là Tâm. Tôi xây dựng giải pháp cho hàng triệu người dân, góp phần đưa đất nước đi lên.")
